@@ -4,7 +4,7 @@ import { io } from "socket.io-client";
 export const useSocket = (onTelemetryUpdate: (data: any) => void) => {
   const socketRef = useRef<any>(null);
   const [isConnected, setIsConnected] = useState(false);
-  const SOCKET_URL = "http://192.168.0.125:3000"; 
+  const SOCKET_URL = "http://172.20.10.2:3000"; 
 
   useEffect(() => {
     socketRef.current = io(SOCKET_URL, {

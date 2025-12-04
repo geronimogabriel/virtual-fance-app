@@ -1,50 +1,75 @@
-# Welcome to your Expo app 👋
+📱 Cerca Virtual – App Mobile (React Native)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplicativo móvel criado com React Native + Expo, responsável por exibir o mapa com os dispositivos, receber alertas e permitir criar cercas virtuais.
 
-## Get started
+🔧 Tecnologias utilizadas
 
-1. Install dependencies
+React Native (Expo)
 
-   ```bash
-   npm install
-   ```
+expo-router
 
-2. Start the app
+React Native Maps
 
-   ```bash
-   npx expo start
-   ```
+WebSocket
 
-In the output, you'll find options to open the app in a
+AsyncStorage
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+Tailwind (NativeWind)
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+📱 Funcionalidades
 
-## Get a fresh project
+Listagem dos dispositivos ativos
 
-When you're ready, run:
+Mapa em tempo real com atualização via WebSocket
 
+Exibição da cerca virtual
+
+Geração de alerta quando o animal sai da área
+
+Histórico básico de eventos
+
+Interface simples para uso em campo
+
+📂 Estrutura do projeto
 ```bash
-npm run reset-project
+/app
+ ├── (tabs)
+ │     ├── mapa.tsx
+ │     ├── dispositivos.tsx
+ │     └── configuracoes.tsx
+ ├── components
+ │     ├── DeviceCard.tsx
+ │     ├── MapView.tsx
+ │     └── AlertBadge.tsx
+ ├── services
+ │     ├── api.ts
+ │     └── websocket.ts
+ ├── utils
+ │     └── geofence.ts
+ └── assets
+```
+🚀 Como executar
+1. Clonar
+```bash
+git clone https://github.com/usuario/cerca-virtual-app
+cd cerca-virtual-app
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+3. Instalar dependências
+```bash
+npm install
+```
 
-## Learn more
+5. Rodar
+```bash
+npx expo start
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+🔌 Configuração da API
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+No arquivo .env ou dentro de /services/api.ts:
 
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```env
+export const API_URL = "http://SEU_IP:3000";
+export const WS_URL = "ws://SEU_IP:3001";
+```

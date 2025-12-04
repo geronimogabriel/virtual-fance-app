@@ -9,7 +9,7 @@ import {
 } from "react-native";
 import io from "socket.io-client";
 
-const SOCKET_URL = "http://192.168.0.125:3000"; // Use o mesmo IP do mapa
+const SOCKET_URL = "http://172.20.10.2:3000"; // Use o mesmo IP do mapa
 
 interface TelemetryData {
   id: string;
