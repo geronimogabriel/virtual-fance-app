@@ -1,75 +1,75 @@
-📱 Cerca Virtual – App Mobile (React Native)
+# Cerca Virtual: aplicativo
 
-Aplicativo móvel criado com React Native + Expo, responsável por exibir o mapa com os dispositivos, receber alertas e permitir criar cercas virtuais.
+Aplicativo que mostra no mapa, em tempo real, animais rastreados por GPS e avisa quando um deles sai da área definida.
 
-🔧 Tecnologias utilizadas
+Faz parte do meu TCC na UNIP (2025), desenvolvido individualmente em três partes: [API](https://github.com/geronimogabriel/virtual-fance-api), **aplicativo** (este repositório) e [firmware](https://github.com/geronimogabriel/virtual-fance-firmware).
 
-React Native (Expo)
+**Tecnologias:** React Native, Expo, TypeScript, Expo Router, React Native Maps, Socket.IO, Expo Notifications
 
-expo-router
+## O que o app faz
 
-React Native Maps
+**Mapa**
+- Mostra a posição de cada animal e o caminho percorrido, com as últimas 50 posições
+- Cria uma cerca com toques no mapa: marque 3 ou mais pontos e dê um nome
+- Avisa quando um animal sai da área ou volta para ela
+- Destaca em vermelho os animais que estão fora da cerca
 
-WebSocket
+**Eventos**
+- Lista as últimas 100 leituras recebidas, com posição, velocidade e bateria
+- Filtra as leituras por animal
 
-AsyncStorage
+Com o app conectado, é ele que verifica as cercas. Sem nenhum app conectado, a API assume a verificação e envia uma notificação push.
 
-Tailwind (NativeWind)
+## Como rodar
 
-📱 Funcionalidades
+Você precisa de:
+- Node.js 20.19 ou mais recente
+- Android Studio ou Xcode
+- a [API](https://github.com/geronimogabriel/virtual-fance-api) em execução, na mesma rede do celular
 
-Listagem dos dispositivos ativos
+**1. Instale**
 
-Mapa em tempo real com atualização via WebSocket
-
-Exibição da cerca virtual
-
-Geração de alerta quando o animal sai da área
-
-Histórico básico de eventos
-
-Interface simples para uso em campo
-
-📂 Estrutura do projeto
 ```bash
-/app
- ├── (tabs)
- │     ├── mapa.tsx
- │     ├── dispositivos.tsx
- │     └── configuracoes.tsx
- ├── components
- │     ├── DeviceCard.tsx
- │     ├── MapView.tsx
- │     └── AlertBadge.tsx
- ├── services
- │     ├── api.ts
- │     └── websocket.ts
- ├── utils
- │     └── geofence.ts
- └── assets
-```
-🚀 Como executar
-1. Clonar
-```bash
-git clone https://github.com/usuario/cerca-virtual-app
-cd cerca-virtual-app
-```
-
-3. Instalar dependências
-```bash
+git clone https://github.com/geronimogabriel/virtual-fance-app.git
+cd virtual-fance-app
 npm install
 ```
 
-5. Rodar
+**2. Informe o endereço da API**
+
+Troque `172.20.10.2` pelo IP do computador que roda a API em:
+- `app/(tabs)/index.tsx` (`SOCKET_URL` e `API_URL`)
+- `app/(tabs)/lista.tsx` (`SOCKET_URL`)
+
+**3. No Android, configure o mapa**
+
+O mapa usa o Google Maps e precisa de uma chave de API sua em `android/app/src/main/AndroidManifest.xml`, com o nome `com.google.android.geo.API_KEY`. O [guia do Expo](https://docs.expo.dev/versions/latest/sdk/map-view) mostra como criar a chave. Não a envie ao GitHub.
+
+**4. Abra o app**
+
 ```bash
-npx expo start
+npm run android
+# ou
+npm run ios
 ```
 
-🔌 Configuração da API
+O mapa aparece depois da primeira posição recebida. Para testar sem o dispositivo, envie uma posição com o [exemplo da API](https://github.com/geronimogabriel/virtual-fance-api#teste-sem-o-dispositivo).
 
-No arquivo .env ou dentro de /services/api.ts:
+## Estrutura
 
-```env
-export const API_URL = "http://SEU_IP:3000";
-export const WS_URL = "ws://SEU_IP:3001";
 ```
+app/(tabs)/index.tsx    mapa, cercas e alertas
+app/(tabs)/lista.tsx    lista de leituras
+components/             marcador animado e outros componentes
+hooks/  utils/          início da separação da lógica do mapa, ainda não usado nas telas
+```
+
+## Limitações e próximos passos
+
+Este é um protótipo acadêmico, ainda não preparado para produção.
+
+- [ ] Mover o endereço da API para uma variável de ambiente
+- [ ] Dividir a tela do mapa, que hoje concentra quase toda a lógica
+- [ ] Escolher quais animais cada cerca monitora: hoje ela inclui todos os visíveis no mapa
+- [ ] Registrar o token de notificação na API, hoje copiado à mão
+- [ ] Criar testes automatizados
